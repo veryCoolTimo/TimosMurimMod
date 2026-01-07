@@ -90,6 +90,64 @@ Idle → Windup → Strike → Aftermath → Cooldown
 - Fabric API 0.110.5+
 - Minecraft 1.21.1
 
+## Тестирование
+
+**ВАЖНО: После каждого этапа разработки — пиши тесты и тестируй сам!**
+
+### Процесс разработки
+
+1. Написать код фичи
+2. Написать unit тесты
+3. Запустить `./gradlew test`
+4. Если нужно — написать Game Test
+5. Запустить `./gradlew runGameTest`
+6. Убедиться что всё работает
+7. Только потом коммит
+
+### Типы тестов
+
+```bash
+./gradlew test           # Unit тесты (JUnit 5)
+./gradlew runGameTest    # In-game тесты (Game Test Framework)
+```
+
+### Что тестировать
+
+| Этап | Тесты |
+|------|-------|
+| Данные игрока | Формулы Qi/Stability/Body/Insight |
+| JSON техники | Парсинг, валидация |
+| State Machine | Переходы состояний |
+| Components | Каждый компонент отдельно |
+| Техники | Урон, cooldown, cost |
+| Ритуалы | Progress/Noise логика |
+
+### Debug команды (для ручного тестирования)
+
+```
+/murim debug qi <amount>           # Установить Qi
+/murim debug stability <amount>    # Установить Stability
+/murim debug realm <name>          # Установить реалм
+/murim debug technique <id>        # Тест техники
+/murim debug ritual start          # Начать ритуал
+```
+
+### Структура тестов
+
+```
+src/test/java/com/timo/murim/
+├── data/
+│   ├── QiSystemTest.java
+│   ├── StabilityTest.java
+│   └── MasteryTest.java
+├── technique/
+│   ├── TechniqueLoaderTest.java
+│   ├── StateMachineTest.java
+│   └── ComponentTest.java
+└── ritual/
+    └── DantianRitualTest.java
+```
+
 ## Git
 
 Репозиторий содержит **только мод**.

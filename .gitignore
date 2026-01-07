@@ -41,3 +41,7 @@ local.properties
 
 # Docs are in parent directory (CodeProjects/docs)
 # This mod repo contains only the mod itself
+
+# Local tools and docs (not part of the mod)
+tools/
+CLAUDE.md

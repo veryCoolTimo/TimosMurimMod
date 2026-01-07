@@ -39,9 +39,7 @@ local.properties
 .env
 .env.local
 
-# Docs are in parent directory (CodeProjects/docs)
-# This mod repo contains only the mod itself
-
-# Local tools and docs (not part of the mod)
+# Local development files (not part of the mod distribution)
 tools/
+docs/
 CLAUDE.md

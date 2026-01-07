@@ -1,0 +1,39 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# Fabric/Loom
+run/
+.fabric/
+remappedSrc/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Logs
+logs/
+*.log
+
+# Local config
+local.properties
+
+# Docs are in parent directory (CodeProjects/docs)
+# This mod repo contains only the mod itself

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "timosmurim",
+  "version": "${version}",
+  "name": "Timo's Murim",
+  "description": "Martial arts cultivation mod inspired by Murim manhwa. Dantian formation, Qi system, techniques with mastery progression.",
+  "authors": [
+    "veryCoolTimo"
+  ],
+  "contact": {
+    "homepage": "https://github.com/veryCoolTimo/TimosMurimMod",
+    "sources": "https://github.com/veryCoolTimo/TimosMurimMod"
+  },
+  "license": "MIT",
+  "icon": "assets/timosmurim/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.timo.murim.TimosMurim"
+    ],
+    "client": [
+      "com.timo.murim.client.TimosMurimClient"
+    ]
+  },
+  "mixins": [
+    "timosmurim.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}

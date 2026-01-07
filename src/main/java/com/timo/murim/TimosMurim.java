@@ -1,6 +1,9 @@
 package com.timo.murim;
 
+import com.timo.murim.registry.ModBlocks;
+import com.timo.murim.registry.ModAttachments;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -12,9 +15,20 @@ public class TimosMurim implements ModInitializer {
     public void onInitialize() {
         LOGGER.info("Initializing Timo's Murim...");
 
+        // Register attachments (player data)
+        ModAttachments.initialize();
+
+        // Register blocks
+        ModBlocks.initialize();
+
+        // Register server tick for meditation/regen
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            server.getPlayerManager().getPlayerList().forEach(player -> {
+                ModAttachments.tickPlayer(player);
+            });
+        });
+
         // TODO: Register items (scrolls, manuals, pills)
-        // TODO: Register blocks (Inscription Table, Training Dummy)
-        // TODO: Register player data (Qi, Stability, Body, Insight)
         // TODO: Register techniques system
         // TODO: Register networking
 

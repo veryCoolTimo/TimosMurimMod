@@ -1,4 +1,7 @@
 {
   "modmenu.nameTranslation.timosmurim": "Timo's Murim",
-  "modmenu.descriptionTranslation.timosmurim": "Martial arts cultivation mod"
+  "modmenu.descriptionTranslation.timosmurim": "Martial arts cultivation mod",
+
+  "block.timosmurim.inscription_table": "Inscription Table",
+  "block.timosmurim.training_dummy": "Training Dummy"
 }

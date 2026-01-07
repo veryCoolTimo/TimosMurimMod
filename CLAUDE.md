@@ -148,6 +148,46 @@ src/test/java/com/timo/murim/
     └── DantianRitualTest.java
 ```
 
+## Tools (скрипты для автоматизации)
+
+**Claude может писать и использовать скрипты в папке `tools/` для автоматизации задач.**
+
+### Доступные инструменты
+
+| Тул | Назначение | API |
+|-----|------------|-----|
+| `texture-gen.py` | Генерация текстур через nanobanana | OpenRouter |
+| `docs-search.py` | Поиск по документации Fabric/MC | Perplexity |
+| `code-context.py` | Получение контекста библиотек | Context7 |
+
+### Конфигурация
+
+API ключи хранятся в `.env` (не коммитится!):
+```
+OPENROUTER_API_KEY=...
+PERPLEXITY_API_KEY=...
+CONTEXT7_API_KEY=...
+```
+
+### Использование
+
+```bash
+# Сгенерировать текстуру
+python tools/texture-gen.py "qi orb blue glowing 16x16 pixel art" --output src/main/resources/assets/timosmurim/textures/item/qi_orb.png
+
+# Найти в документации
+python tools/docs-search.py "fabric custom particle renderer"
+
+# Контекст библиотеки
+python tools/code-context.py "fabric-api networking"
+```
+
+### Когда использовать
+
+- **Текстуры**: генерировать placeholder'ы для тестирования
+- **Документация**: искать примеры кода Fabric/Minecraft
+- **Контекст**: получать актуальную информацию о библиотеках
+
 ## Git
 
 Репозиторий содержит **только мод**.

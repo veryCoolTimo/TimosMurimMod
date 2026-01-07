@@ -35,5 +35,9 @@ logs/
 # Local config
 local.properties
 
+# API keys
+.env
+.env.local
+
 # Docs are in parent directory (CodeProjects/docs)
 # This mod repo contains only the mod itself
